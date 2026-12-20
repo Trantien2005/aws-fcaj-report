@@ -18,7 +18,7 @@ pre: "<b>2. </b>"
 | Lê An Bình | 23133007 | 23133007@student.hcmute.edu.vn |
 | Thái Đinh Trúc | 23133081 | 23133081@student.hcmute.edu.vn |
 
-![Team](/images/proposal/team.png)
+![Team](/aws-fcaj-report/images/proposal/team.png)
 
 ## Contents
 
@@ -88,7 +88,7 @@ We propose **Spotify Event-Driven Serverless Data Analytics & Insights on AWS**,
 
 ### 4.2. Overall Architecture Diagram
 
-![Overall architecture of the Spotify system on AWS](/images/proposal/spotify-architecture.png)
+![Overall architecture of the Spotify system on AWS](/aws-fcaj-report/images/proposal/spotify-architecture.png)
 
 ### 4.3. Data Processing Workflow
 

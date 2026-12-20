@@ -93,8 +93,8 @@ Attending “AWS Cloud & AI Day Hanoi 2026 – Watch Party Ho Chi Minh City” h
 
 ### Event Photos
 
-![AWS Cloud and AI Day 1](/images/events/event2-3.png)
+![AWS Cloud and AI Day 1](/aws-fcaj-report/images/events/event2-3.png)
 
-![AWS Cloud and AI Day 2](/images/events/event2-1.png)
+![AWS Cloud and AI Day 2](/aws-fcaj-report/images/events/event2-1.png)
 
-![AWS Cloud and AI Day 3](/images/events/event2-2.png)
+![AWS Cloud and AI Day 3](/aws-fcaj-report/images/events/event2-2.png)

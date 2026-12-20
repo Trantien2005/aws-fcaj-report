@@ -90,9 +90,9 @@ This was a meaningful experience that motivated me to continue studying AWS, imp
 
 ### Event Photos
 
-![Fireside Chat 1](/images/events/event3-3.png)
+![Fireside Chat 1](/aws-fcaj-report/images/events/event3-3.png)
 
-![Fireside Chat 2](/images/events/event3-1.png)
+![Fireside Chat 2](/aws-fcaj-report/images/events/event3-1.png)
 
-![Fireside Chat 3](/images/events/event3-2.png)
+![Fireside Chat 3](/aws-fcaj-report/images/events/event3-2.png)
 

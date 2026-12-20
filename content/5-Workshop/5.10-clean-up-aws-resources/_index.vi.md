@@ -19,11 +19,11 @@ Sau khi hoàn thành Workshop **Spotify Event-Driven Serverless Data Analytics &
 3. Chọn API, nhấn **Delete** và xác nhận thao tác.
 4. Kiểm tra lại danh sách API sau khi xóa.
 
-![](/images/workshop/image128.png)
+![](/aws-fcaj-report/images/workshop/image128.png)
 
-![](/images/workshop/image129.png)
+![](/aws-fcaj-report/images/workshop/image129.png)
 
-![](/images/workshop/image130.png)
+![](/aws-fcaj-report/images/workshop/image130.png)
 
 **1.2. AWS Lambda**
 
@@ -38,11 +38,11 @@ Sau khi hoàn thành Workshop **Spotify Event-Driven Serverless Data Analytics &
 4. Chọn Lambda Function của dự án, nhấn **Actions → Delete** và xác nhận.
 5. Kiểm tra lại danh sách Functions sau khi xóa.
 
-![](/images/workshop/image131.png)
+![](/aws-fcaj-report/images/workshop/image131.png)
 
-![](/images/workshop/image132.png)
+![](/aws-fcaj-report/images/workshop/image132.png)
 
-![](/images/workshop/image133.png)
+![](/aws-fcaj-report/images/workshop/image133.png)
 
 **2. Dọn dẹp Amazon SQS và Amazon DynamoDB**
 
@@ -55,11 +55,11 @@ Sau khi hoàn thành Workshop **Spotify Event-Driven Serverless Data Analytics &
 3. Chọn từng hàng đợi của dự án, nhấn **Delete** và xác nhận thao tác.
 4. Kiểm tra lại danh sách hàng đợi sau khi xóa.
 
-![](/images/workshop/image134.png)
+![](/aws-fcaj-report/images/workshop/image134.png)
 
-![](/images/workshop/image135.png)
+![](/aws-fcaj-report/images/workshop/image135.png)
 
-![](/images/workshop/image136.png)
+![](/aws-fcaj-report/images/workshop/image136.png)
 
 **2.2. Amazon DynamoDB**
 
@@ -68,11 +68,11 @@ Sau khi hoàn thành Workshop **Spotify Event-Driven Serverless Data Analytics &
 3. Chọn bảng, nhấn **Delete** và thực hiện các bước xác nhận trên AWS Console.
 4. Kiểm tra lại danh sách Tables để xác nhận bảng đã được xóa.
 
-![](/images/workshop/image137.png)
+![](/aws-fcaj-report/images/workshop/image137.png)
 
-![](/images/workshop/image138.png)
+![](/aws-fcaj-report/images/workshop/image138.png)
 
-![](/images/workshop/image139.png)
+![](/aws-fcaj-report/images/workshop/image139.png)
 
 **3. Dọn dẹp AWS Glue Data Catalog và Amazon Athena**
 
@@ -84,11 +84,11 @@ Sau khi hoàn thành Workshop **Spotify Event-Driven Serverless Data Analytics &
 4. Xóa các bảng metadata không còn sử dụng, sau đó xóa database `spotify_analytics`.
 5. Kiểm tra lại danh sách Databases và Tables.
 
-![](/images/workshop/image140.png)
+![](/aws-fcaj-report/images/workshop/image140.png)
 
-![](/images/workshop/image141.png)
+![](/aws-fcaj-report/images/workshop/image141.png)
 
-![](/images/workshop/image142.png)
+![](/aws-fcaj-report/images/workshop/image142.png)
 
 **3.2. Kiểm tra Amazon Athena**
 
@@ -98,7 +98,7 @@ Sau khi hoàn thành Workshop **Spotify Event-Driven Serverless Data Analytics &
 4. Truy cập **Query editor → Query settings** và kiểm tra vị trí lưu kết quả truy vấn.
 5. Kiểm tra các Amazon S3 Bucket được sử dụng để lưu dữ liệu và kết quả phân tích của dự án.
 
-![](/images/workshop/image143.png)
+![](/aws-fcaj-report/images/workshop/image143.png)
 
 **4. Dọn dẹp Amazon S3**
 
@@ -111,13 +111,13 @@ Sau khi hoàn thành Workshop **Spotify Event-Driven Serverless Data Analytics &
 4. Sau khi bucket đã trống, chọn **Delete** và xác nhận thao tác.
 5. Kiểm tra lại danh sách Buckets để xác nhận các bucket của dự án đã được xóa.
 
-![](/images/workshop/image144.png)
+![](/aws-fcaj-report/images/workshop/image144.png)
 
-![](/images/workshop/image145.png)
+![](/aws-fcaj-report/images/workshop/image145.png)
 
-![](/images/workshop/image146.png)
+![](/aws-fcaj-report/images/workshop/image146.png)
 
-![](/images/workshop/image147.png)
+![](/aws-fcaj-report/images/workshop/image147.png)
 
 **5. Kiểm tra Amazon CloudWatch**
 
@@ -127,11 +127,11 @@ Sau khi hoàn thành Workshop **Spotify Event-Driven Serverless Data Analytics &
 4. Chọn các Log Groups không còn sử dụng, nhấn **Actions → Delete log group(s)** và xác nhận.
 5. Kiểm tra lại danh sách Log Groups sau khi xóa.
 
-![](/images/workshop/image148.png)
+![](/aws-fcaj-report/images/workshop/image148.png)
 
-![](/images/workshop/image149.png)
+![](/aws-fcaj-report/images/workshop/image149.png)
 
-![](/images/workshop/image150.png)
+![](/aws-fcaj-report/images/workshop/image150.png)
 
 **6. Dọn dẹp Amazon Cognito và AWS Amplify**
 
@@ -145,15 +145,15 @@ Chỉ thực hiện phần này sau khi đã hoàn tất trình diễn và khôn
 4. Chọn **Delete user pool** và xác nhận thao tác.
 5. Kiểm tra lại danh sách User Pools sau khi xóa.
 
-![](/images/workshop/image151.png)
+![](/aws-fcaj-report/images/workshop/image151.png)
 
-![](/images/workshop/image152.png)
+![](/aws-fcaj-report/images/workshop/image152.png)
 
-![](/images/workshop/image153.png)
+![](/aws-fcaj-report/images/workshop/image153.png)
 
-![](/images/workshop/image154.png)
+![](/aws-fcaj-report/images/workshop/image154.png)
 
-![](/images/workshop/image155.png)
+![](/aws-fcaj-report/images/workshop/image155.png)
 
 **6.2. AWS Amplify**
 
@@ -162,11 +162,11 @@ Chỉ thực hiện phần này sau khi đã hoàn tất trình diễn và khôn
 3. Mở **Settings** của ứng dụng, tìm **Delete app** và làm theo hướng dẫn xác nhận trên AWS Console.
 4. Kiểm tra lại danh sách ứng dụng sau khi xóa.
 
-![](/images/workshop/image156.png)
+![](/aws-fcaj-report/images/workshop/image156.png)
 
-![](/images/workshop/image157.png)
+![](/aws-fcaj-report/images/workshop/image157.png)
 
-![](/images/workshop/image158.png)
+![](/aws-fcaj-report/images/workshop/image158.png)
 
 **7. Kiểm tra chi phí AWS sau khi dọn dẹp**
 
@@ -177,7 +177,7 @@ Chỉ thực hiện phần này sau khi đã hoàn tất trình diễn và khôn
 5. Kiểm tra các tài nguyên của dự án còn hoạt động trong những dịch vụ đã sử dụng.
 6. Tiếp tục theo dõi chi phí trong những ngày sau khi dọn dẹp để phát hiện tài nguyên còn sót hoặc khoản phí cập nhật muộn.
 
-![](/images/workshop/image159.png)
+![](/aws-fcaj-report/images/workshop/image159.png)
 
 **Kết quả**
 

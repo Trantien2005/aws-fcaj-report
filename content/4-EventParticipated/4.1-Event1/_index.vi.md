@@ -82,12 +82,12 @@ Sự kiện “Buildrathon Kickoff: Code the Future with CMC Global” mang đ�
 Sự kiện giúp em mở rộng kiến thức về AWS Cloud, Generative AI và Agentic AI, đồng thời hiểu rõ hơn về tư duy xây dựng các giải pháp AI trong thực tế. Qua những chia sẻ từ chuyên gia và cộng đồng AWS Study Group, em nhận thức được tầm quan trọng của việc học tập kết hợp thực hành, phát triển kỹ năng giải quyết vấn đề và liên tục cập nhật công nghệ. Đây là trải nghiệm hữu ích, góp phần định hướng quá trình học tập và phát triển nghề nghiệp của em trong lĩnh vực Cloud và AI.
 
 ### Hình Ảnh Tham Gia Sự Kiện
-![Buildrathon Kickoff 1](/images/events/event1-4.png)
+![Buildrathon Kickoff 1](/aws-fcaj-report/images/events/event1-4.png)
 
-![Buildrathon Kickoff 2](/images/events/event1-3.png)
+![Buildrathon Kickoff 2](/aws-fcaj-report/images/events/event1-3.png)
 
-![Buildrathon Kickoff 3](/images/events/event1-1.png)
+![Buildrathon Kickoff 3](/aws-fcaj-report/images/events/event1-1.png)
 
-![Buildrathon Kickoff 4](/images/events/event1-2.png)
+![Buildrathon Kickoff 4](/aws-fcaj-report/images/events/event1-2.png)
 
 

@@ -107,7 +107,7 @@ An effective storage strategy balances:
 
 For data lakes and pipelines that continue to grow, analyzing access patterns and setting suitable Lifecycle rules can help manage costs over the long term.
 
-![Blog](/images/Blog/blog_01.png)
+![Blog](/aws-fcaj-report/images/Blog/blog_01.png)
 
 ### References
 

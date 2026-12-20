@@ -27,7 +27,7 @@ chapter: false
 
 &emsp; **Internship Duration:** From 01/10/2026 to 01/01/2027
 
-![Ảnh đại diện của bạn](/images/avatar.png)
+![Ảnh đại diện của bạn](/aws-fcaj-report/images/avatar.png)
 
 ### Report Content
 

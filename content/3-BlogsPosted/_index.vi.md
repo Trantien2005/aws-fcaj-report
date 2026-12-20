@@ -118,7 +118,7 @@ Một chiến lược lưu trữ hiệu quả cần cân bằng giữa:
 
 Đặc biệt, đối với những hệ thống Data Lake và Data Pipeline có lượng dữ liệu tăng liên tục, việc phân tích access patterns và thiết lập Lifecycle phù hợp có thể giúp tối ưu chi phí trong dài hạn.
 
-![Blog](/images/Blog/blog_01.png)
+![Blog](/aws-fcaj-report/images/Blog/blog_01.png)
 
 ### Nguồn tham khảo
 
