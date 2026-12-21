@@ -1,6 +1,6 @@
 ---
 title: "Internship Report"
-date: 2024-01-01
+date: 2026-12-20
 weight: 1
 chapter: false
 ---
@@ -17,7 +17,7 @@ chapter: false
 
 &emsp; **University:** Ho Chi Minh City University of Technology and Engineering
 
-&emsp; **Major:** Data Engineer
+&emsp; **Major:** Data Engineering
 
 &emsp; **Class:** AWS102026
 
