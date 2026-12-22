@@ -1,117 +1,63 @@
 ---
-title: "BlogPoster"
-date: 2026-12-20
+title: "Translated Blogs"
+date: 2026-12-22
 weight: 3
 chapter: false
-pre: "<b>3. </b>"
+pre: " <b> 3. </b> "
 ---
 
-# AWS STORAGE BLOG | IS STORING EVERYTHING ON AMAZON S3 REALLY CHEAP?
+## [Blog 1 - AWS Storage Blog | Is Storing Everything on Amazon S3 Really Cheap?]({{< relref "/3-blogsposted/3.1-blog1" >}})
 
-When building a data pipeline or data lake, **Amazon S3** is a popular storage choice because it scales, is highly durable, and integrates well with many AWS services.
+This post looks at ways to manage Amazon S3 storage costs as data grows. It compares storage classes, explains how Lifecycle rules can transition or expire data, and shows why retrieval fees, restore times, and access patterns should be considered alongside the per-GB storage price.
 
-However, as the volume of data grows, storage costs can also increase significantly over time, especially for **logs, backups, and historical data**.
+## [Blog 2 - AWS Glue Job Bookmarks | When New Data Arrives, Do We Really Need to Reprocess the Entire Data Lake?]({{< relref "/3-blogsposted/3.2-blog2" >}})
 
-While learning about AWS, I read the AWS Storage Blog post **“Analyze access patterns and use the most cost-effective Amazon S3 storage class.”**
+<p>
+  This article introduces <strong>AWS Glue Job Bookmarks</strong>,
+  a mechanism for tracking data processing state and supporting
+  <strong>Incremental ETL Pipelines</strong>.
+  Instead of reading and reprocessing the entire dataset on every run,
+  the system can identify and process new or modified data,
+  helping reduce the processing workload and optimize computing resources.
+</p>
 
-The point I found most interesting was:
+<p>
+  The article focuses on comparing <strong>Full Processing</strong>
+  and <strong>Incremental Processing</strong>, examining how AWS Glue
+  manages Job Bookmarks, combining processing approaches for data sources
+  with different update frequencies, and analyzing limitations
+  related to duplicate data, consistency, and the ability
+  to reprocess historical data.
+</p>
 
-**The storage class with the lowest storage price does not necessarily have the lowest total cost of use.**
+<p>
+  Through this article, I gained a clearer understanding that Job Bookmarks help
+  track data processing progress but do not automatically guarantee
+  Exactly-once Processing. Therefore, Data Engineers need to combine
+  additional mechanisms such as Deduplication, MERGE INTO, and
+  Apache Iceberg to control output data.
+</p>
 
-So how can we optimize Amazon S3 storage costs?
+<div style="text-align: center; margin: 24px 0;">
+  <img
+    src="/aws-fcaj-report/images/3-Blogs/blog1-aws-study-group.png"
+    alt="AWS Glue Job Bookmarks article published in the AWS Study Group community"
+    style="width: 70%; max-width: 100%; height: auto; display: block; margin: 0 auto;"
+    loading="lazy"
+  >
 
-### 1. Not all data should use the same storage class
+  <p>
+    <em>Figure. The AWS Glue Job Bookmarks article shared with the AWS Study Group community.</em>
+  </p>
+</div>
 
-Amazon S3 offers multiple storage classes for different access needs:
+<p>
+  <strong>Article link:</strong>
+  <a href="https://web.facebook.com/groups/awsstudygroupfcj/permalink/2371162653648693/?rdid=c0VWZr9fvxUgPJxe#" target="_blank" rel="noopener noreferrer">
+    View the AWS Glue Job Bookmarks article on AWS Study Group
+  </a>
+</p>
 
-- **S3 Standard:** Suitable for frequently accessed data, such as data used by applications or analytics.
-- **S3 Standard-IA:** Suitable for infrequently accessed data that still needs rapid retrieval. This class has retrieval fees and a minimum storage duration.
-- **S3 Intelligent-Tiering:** Automatically moves data between access tiers based on usage, which is useful when access patterns are difficult to predict.
-- **S3 Glacier:** Suitable for long-term, infrequently accessed data. Retrieval time varies by Glacier class, from milliseconds to several hours.
+## [Blog 3 - AWS Glue Data Quality | The Data Is on S3, but Is It Clean Enough to Use?]({{< relref "/3-blogsposted/3.3-blog3" >}})
 
-For example, data in a pipeline might be categorized like this:
-
-- **Recent data** → S3 Standard
-- **Historical data** → S3 Standard-IA / Intelligent-Tiering
-- **Long-term archive** → S3 Glacier
-
-This is only an example. The right choice depends on access frequency, retention period, and data recovery requirements.
-
-### 2. How can S3 Lifecycle help optimize costs?
-
-Instead of moving data manually, we can use **S3 Lifecycle rules** to automatically transition objects between storage classes or delete data when its retention period ends.
-
-For example, a log retention policy might:
-
-- Keep logs in **S3 Standard for the first 30 days** for frequent inspection and analysis.
-- Transition them to **S3 Standard-IA after 30 days** if access becomes less frequent.
-- Transition them to **S3 Glacier after 90 days** if they are mainly kept for long-term storage.
-
-This can reduce storage costs without managing each object manually. The 30-day and 90-day periods are examples, not optimal settings for every system.
-
-### 3. Why not move all old data to Glacier?
-
-Imagine a company moves all historical data to a Glacier storage class with a low storage price. Later, the data analytics team needs to retrieve it to run a report or train a machine learning model.
-
-The team may then encounter:
-
-- Retrieval or restore charges.
-- A wait for the restore process to finish before the data can be used.
-- Storage class transition fees.
-- Charges related to the minimum storage duration.
-
-Retrieval time also differs between Glacier classes. Therefore, **storage optimization should consider the total cost of use, not only the storage price per GB.**
-
-### 4. Analyze access patterns before optimizing
-
-The AWS Storage Blog discusses **S3 Storage Lens** and **S3 Storage Class Analysis** as tools that can inform storage decisions.
-
-- **S3 Storage Lens** provides visibility into storage usage, activity, and cost optimization opportunities.
-- **S3 Storage Class Analysis** analyzes access frequency over time to help identify when a storage class transition may be appropriate.
-
-The process can be summarized in three steps:
-
-1. **Enable:** Turn on Storage Class Analysis to collect data.
-2. **Analyze:** Review access frequency and determine whether access patterns are predictable.
-3. **Act:** Choose S3 Lifecycle or Intelligent-Tiering based on the analysis.
-
-For example:
-
-- If access patterns are **stable and predictable**, S3 Lifecycle rules may be appropriate.
-- If access patterns **change and are difficult to predict**, S3 Intelligent-Tiering may be worth considering.
-
-### 5. Should Intelligent-Tiering be used for all data?
-
-In my view, S3 Intelligent-Tiering is useful when access frequency cannot be determined in advance. It can move data between access tiers automatically without requiring many custom Lifecycle rules.
-
-However, keep in mind:
-
-- Monitoring and automation fees apply to eligible objects.
-- Objects smaller than 128 KB are not automatically tiered.
-- For data with stable access patterns, Lifecycle rules may be a better fit.
-
-Intelligent-Tiering is therefore not always the cheapest option for every workload.
-
-### 6. What I learned
-
-After reading the article, I realized that:
-
-**Optimizing Amazon S3 costs is not simply a matter of choosing the cheapest storage class. It means choosing a class that fits how the data is actually used.**
-
-An effective storage strategy balances:
-
-- Storage cost.
-- Access frequency.
-- Retrieval and restore time.
-- Request and transition costs.
-
-For data lakes and pipelines that continue to grow, analyzing access patterns and setting suitable Lifecycle rules can help manage costs over the long term.
-
-![Blog](/aws-fcaj-report/images/Blog/blog_01.png)
-
-### References
-
-- [AWS Storage Blog – Analyze access patterns and use the most cost-effective Amazon S3 storage class](https://aws.amazon.com/blogs/storage/analyze-access-patterns-and-use-the-most-cost-effective-amazon-s3-storage-class/)
-- [AWS Documentation – Understanding and managing Amazon S3 storage classes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html)
-- [AWS Documentation – Managing the lifecycle of objects](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html)
-- [AWS Documentation – Amazon S3 Storage Lens](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens.html)
+<p>This blog introduces AWS Glue Data Quality for checking data quality using DQDL rules, combined with AWS Step Functions, Amazon EventBridge, AWS Lambda, and Amazon SNS for automated orchestration and alerts. It also analyzes how to build a Quality Gate and the limitations of validation rules in ensuring that data is reliable enough before it is used for analysis.</p>

@@ -1,129 +1,64 @@
 ---
-title: "Blog"
-date: 2026-12-20
+title: "Các bài blog"
+date: 2026-12-22
 weight: 3
 chapter: false
-pre: "<b>3. </b>"
+pre: " <b> 3. </b> "
 ---
 
+## [Blog 1 - AWS Storage Blog | Lưu mọi thứ trên Amazon S3 có thực sự rẻ?]({{< relref "/3-blogsposted/3.1-blog1" >}})
 
-# AWS STORAGE BLOG | LƯU MỌI THỨ TRÊN AMAZON S3 CÓ THỰC SỰ RẺ?
+Bài viết tìm hiểu cách quản lý chi phí lưu trữ Amazon S3 khi dữ liệu ngày càng tăng. Nội dung so sánh các Storage Class, trình bày cách dùng Lifecycle Rules để chuyển lớp hoặc xóa dữ liệu, đồng thời giải thích vì sao cần cân nhắc phí truy xuất, thời gian khôi phục và tần suất truy cập thay vì chỉ nhìn vào giá lưu trữ trên mỗi GB.
 
-Khi xây dựng một Data Pipeline hoặc Data Lake, **Amazon S3** thường là một trong những lựa chọn phổ biến để lưu trữ dữ liệu nhờ khả năng mở rộng, độ bền cao và tích hợp tốt với nhiều dịch vụ AWS.
+## [Blog 2 - AWS Glue Job Bookmarks | Khi dữ liệu mới xuất hiện, có cần xử lý lại toàn bộ Data Lake?]({{< relref "/3-blogsposted/3.2-blog2" >}})
 
-Tuy nhiên, khi lượng dữ liệu ngày càng tăng, đặc biệt là **logs, backups và historical data**, chi phí lưu trữ cũng có thể tăng đáng kể theo thời gian.
+<p>
+  Bài viết giới thiệu cơ chế <strong>AWS Glue Job Bookmarks</strong>,
+  giúp theo dõi trạng thái xử lý dữ liệu và hỗ trợ xây dựng
+  <strong>Incremental ETL Pipeline</strong>.
+  Thay vì đọc và xử lý lại toàn bộ dữ liệu trong mỗi lần chạy,
+  hệ thống có thể xác định và xử lý phần dữ liệu mới hoặc đã thay đổi,
+  góp phần giảm khối lượng xử lý và tối ưu tài nguyên tính toán.
+</p>
 
-Trong quá trình tìm hiểu AWS, mình có đọc bài viết **“Analyze access patterns and use the most cost-effective Amazon S3 storage class”** trên AWS Storage Blog.
+<p>
+  Nội dung bài viết tập trung so sánh <strong>Full Processing</strong>
+  và <strong>Incremental Processing</strong>, tìm hiểu cách AWS Glue
+  quản lý Job Bookmarks, kết hợp các phương pháp xử lý dữ liệu
+  có tần suất cập nhật khác nhau và phân tích những giới hạn
+  liên quan đến dữ liệu trùng lặp, tính nhất quán và khả năng
+  xử lý lại dữ liệu lịch sử.
+</p>
 
-Điều mình thấy thú vị nhất là:
+<p>
+  Qua bài viết, mình hiểu rõ hơn rằng Job Bookmarks hỗ trợ
+  theo dõi tiến độ xử lý dữ liệu nhưng không tự động đảm bảo
+  Exactly-once Processing. Vì vậy, Data Engineer cần kết hợp
+  thêm các cơ chế như Deduplication, MERGE INTO và
+  Apache Iceberg để kiểm soát dữ liệu đầu ra.
+</p>
 
-**Storage Class có giá lưu trữ thấp nhất chưa chắc đã mang lại tổng chi phí sử dụng thấp nhất.**
+<div style="text-align: center; margin: 24px 0;">
+  <img
+    src="/aws-fcaj-report/images/3-Blogs/blog1-aws-study-group.png"
+    alt="Bài viết AWS Glue Job Bookmarks được đăng trên cộng đồng AWS Study Group"
+    style="width: 70%; max-width: 100%; height: auto; display: block; margin: 0 auto;"
+    loading="lazy"
+  >
 
-Vậy làm thế nào để tối ưu chi phí lưu trữ trên Amazon S3?
+  <p>
+    <em>Hình. Bài viết AWS Glue Job Bookmarks được chia sẻ trên cộng đồng AWS Study Group.</em>
+  </p>
+</div>
 
-### 1. Không phải dữ liệu nào cũng nên lưu cùng một Storage Class
+<p>
+  <strong>Liên kết bài viết:</strong>
+  <a href="https://web.facebook.com/groups/awsstudygroupfcj/permalink/2371162653648693/?rdid=c0VWZr9fvxUgPJxe#" target="_blank" rel="noopener noreferrer">
+    Xem bài viết AWS Glue Job Bookmarks trên AWS Study Group
+  </a>
+</p>
 
-Amazon S3 cung cấp nhiều lớp lưu trữ phù hợp với từng nhu cầu sử dụng:
 
-- **S3 Standard:** Phù hợp với dữ liệu được truy cập thường xuyên, chẳng hạn dữ liệu phục vụ ứng dụng hoặc phân tích.
-- **S3 Standard-IA:** Phù hợp với dữ liệu ít truy cập nhưng vẫn cần truy xuất nhanh. Tuy nhiên, lớp này có phí truy xuất và thời gian lưu trữ tối thiểu.
-- **S3 Intelligent-Tiering:** Tự động điều chỉnh tầng lưu trữ dựa trên tần suất truy cập, phù hợp khi access patterns khó dự đoán.
-- **S3 Glacier:** Phù hợp với dữ liệu lưu trữ lâu dài, ít truy cập. Tùy từng lớp Glacier mà thời gian truy xuất có thể từ mili giây đến nhiều giờ.
+## [Blog 3 - AWS Glue Data Quality | Dữ liệu đã lên S3, nhưng liệu có đủ sạch để dùng?]({{< relref "/3-blogsposted/3.3-blog3" >}})
 
-Ví dụ, trong một Data Pipeline, dữ liệu có thể được phân loại như sau:
-
-- **Recent Data** → S3 Standard
-- **Historical Data** → S3 Standard-IA / Intelligent-Tiering
-- **Long-term Archive** → S3 Glacier
-
-Đây chỉ là cách phân loại minh họa. Việc lựa chọn thực tế còn phụ thuộc vào tần suất truy cập, thời gian lưu trữ và yêu cầu khôi phục dữ liệu.
-
-### 2. S3 Lifecycle giúp tối ưu chi phí như thế nào?
-
-Thay vì chuyển dữ liệu thủ công, chúng ta có thể sử dụng **S3 Lifecycle Rules** để tự động chuyển object giữa các Storage Class hoặc xóa dữ liệu khi hết thời hạn lưu giữ.
-
-Ví dụ, với dữ liệu logs:
-
-- **30 ngày đầu:** Lưu tại S3 Standard để phục vụ việc kiểm tra và phân tích thường xuyên.
-- **Sau 30 ngày:** Chuyển sang S3 Standard-IA nếu tần suất truy cập đã giảm.
-- **Sau 90 ngày:** Chuyển sang S3 Glacier nếu dữ liệu chủ yếu phục vụ lưu trữ dài hạn.
-
-Nhờ đó, hệ thống có thể giảm chi phí lưu trữ mà không cần quản lý từng object thủ công.
-
-Tuy nhiên, các mốc 30 ngày và 90 ngày chỉ mang tính minh họa, không phải cấu hình tối ưu cho mọi hệ thống.
-
-### 3. Vì sao không nên chuyển toàn bộ dữ liệu cũ sang Glacier?
-
-Giả sử một doanh nghiệp chuyển toàn bộ dữ liệu lịch sử sang lớp lưu trữ Glacier có chi phí thấp.
-
-Một thời gian sau, đội Data Analytics cần truy xuất dữ liệu để chạy báo cáo hoặc huấn luyện mô hình Machine Learning.
-
-Lúc này, hệ thống có thể gặp một số vấn đề:
-
-- Phát sinh chi phí truy xuất hoặc khôi phục dữ liệu.
-- Phải chờ quá trình restore trước khi sử dụng.
-- Phát sinh phí chuyển đổi Storage Class.
-- Chịu chi phí do chưa đáp ứng thời gian lưu trữ tối thiểu.
-
-Đặc biệt, không phải mọi lớp Glacier đều có cùng thời gian truy xuất.
-
-Vì vậy, **tối ưu chi phí lưu trữ cần xem xét tổng chi phí sử dụng, thay vì chỉ so sánh giá lưu trữ trên mỗi GB.**
-
-### 4. Phân tích Access Patterns trước khi tối ưu
-
-Một điểm quan trọng trong bài viết AWS Storage Blog là việc sử dụng **S3 Storage Lens** và **S3 Storage Class Analysis** để hỗ trợ đưa ra quyết định.
-
-- **S3 Storage Lens** giúp quan sát tổng quan mức sử dụng, hoạt động lưu trữ và những cơ hội tối ưu chi phí.
-- **S3 Storage Class Analysis** giúp phân tích tần suất truy cập dữ liệu theo thời gian, từ đó xác định thời điểm phù hợp để chuyển Storage Class.
-
-Theo cách tiếp cận của bài viết, quá trình tối ưu có thể chia thành 3 bước:
-
-**Bước 1: Enable:** Bật Storage Class Analysis để thu thập dữ liệu.
-
-**Bước 2: Analyze:** Phân tích tần suất truy cập và xác định access patterns có dự đoán được hay không.
-
-**Bước 3: Act:** Lựa chọn S3 Lifecycle hoặc Intelligent-Tiering phù hợp với kết quả phân tích.
-
-Ví dụ:
-
-- Nếu dữ liệu có **access patterns ổn định, dễ dự đoán** → Có thể sử dụng S3 Lifecycle Rules.
-- Nếu dữ liệu có **access patterns thay đổi, khó dự đoán** → S3 Intelligent-Tiering là lựa chọn đáng cân nhắc.
-
-### 5. Có nên sử dụng Intelligent-Tiering cho mọi dữ liệu?
-
-Theo mình, S3 Intelligent-Tiering là giải pháp hữu ích khi không thể xác định trước tần suất truy cập.
-
-Dịch vụ có thể tự động chuyển dữ liệu sang các tầng lưu trữ phù hợp mà không cần tự xây dựng nhiều quy tắc Lifecycle phức tạp.
-
-Tuy nhiên, cũng cần lưu ý:
-
-- Có phí monitoring và automation đối với các object đủ điều kiện.
-- Object nhỏ hơn 128 KB không được tự động phân tầng.
-- Với dữ liệu có tần suất truy cập ổn định, Lifecycle Rules có thể là lựa chọn phù hợp hơn.
-
-Vì vậy, Intelligent-Tiering không phải lúc nào cũng là phương án tiết kiệm nhất cho mọi workload.
-
-### 6. Bài học mình rút ra
-
-Sau khi tìm hiểu bài viết, mình nhận ra rằng:
-
-**Tối ưu chi phí Amazon S3 không đơn giản là chọn Storage Class rẻ nhất, mà là lựa chọn Storage Class phù hợp với cách dữ liệu thực sự được sử dụng.**
-
-Một chiến lược lưu trữ hiệu quả cần cân bằng giữa:
-
-- Storage Cost – Chi phí lưu trữ.
-- Access Frequency – Tần suất truy cập.
-- Retrieval Time – Thời gian truy xuất, khôi phục.
-- Request & Transition Cost – Chi phí request và chuyển đổi.
-
-Đặc biệt, đối với những hệ thống Data Lake và Data Pipeline có lượng dữ liệu tăng liên tục, việc phân tích access patterns và thiết lập Lifecycle phù hợp có thể giúp tối ưu chi phí trong dài hạn.
-
-![Blog](/aws-fcaj-report/images/Blog/blog_01.png)
-
-### Nguồn tham khảo
-
-- [AWS Storage Blog – Analyze access patterns and use the most cost-effective Amazon S3 storage class](https://aws.amazon.com/blogs/storage/analyze-access-patterns-and-use-the-most-cost-effective-amazon-s3-storage-class/)
-- [AWS Documentation – Understanding and managing Amazon S3 storage classes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html)
-- [AWS Documentation – Managing the lifecycle of objects](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html)
-- [AWS Documentation – Amazon S3 Storage Lens](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens.html)
-
+<p>Blog này giới thiệu cách sử dụng AWS Glue Data Quality để kiểm tra chất lượng dữ liệu bằng các quy tắc DQDL, kết hợp với AWS Step Functions, Amazon EventBridge, AWS Lambda và Amazon SNS để tự động điều phối và gửi cảnh báo. Bài viết cũng phân tích cách xây dựng Quality Gate và những giới hạn của các quy tắc kiểm tra nhằm đảm bảo dữ liệu đủ tin cậy trước khi đưa vào phân tích.</p>
