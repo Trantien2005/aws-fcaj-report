@@ -88,7 +88,7 @@ Bài viết tìm hiểu cách AWS Glue Data Quality sử dụng quy tắc DQDL �
 
 <p>
   <strong>Liên kết bài viết:</strong>
-  <a href="https://www.facebook.com/groups/awsstudygroupFCAJ/posts/2365986600832965?notif_id=1796882908691286&amp;notif_t=group_post_approved&amp;ref=notif" target="_blank" rel="noopener noreferrer">
+  <a href="https://www.facebook.com/groups/awsstudygroupfcj/permalink/2365986600832965/?rdid=W4JF4PXmqAsbYRhY#" target="_blank" rel="noopener noreferrer">
     Xem bài viết AWS Glue Data Quality trên AWS Study Group
   </a>
 </p>

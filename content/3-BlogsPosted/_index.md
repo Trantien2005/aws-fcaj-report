@@ -99,7 +99,7 @@ This post looks at ways to manage Amazon S3 storage costs as data grows. It comp
 
 <p>
   <strong>Article link:</strong>
-  <a href="https://www.facebook.com/groups/awsstudygroupFCAJ/posts/2365986600832965?notif_id=1796882908691286&amp;notif_t=group_post_approved&amp;ref=notif"" target="_blank" rel="noopener noreferrer">
+  <a href="https://www.facebook.com/groups/awsstudygroupfcj/permalink/2365986600832965/?rdid=W4JF4PXmqAsbYRhY#" target="_blank" rel="noopener noreferrer">
     View the AWS Glue Data Quality article on AWS Study Group
   </a>
 </p>
