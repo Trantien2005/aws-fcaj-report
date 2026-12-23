@@ -10,6 +10,26 @@ pre: " <b> 3. </b> "
 
 This post looks at ways to manage Amazon S3 storage costs as data grows. It compares storage classes, explains how Lifecycle rules can transition or expire data, and shows why retrieval fees, restore times, and access patterns should be considered alongside the per-GB storage price.
 
+<div style="text-align: center; margin: 24px 0;">
+  <img
+    src="/aws-fcaj-report/images/3-Blogs/blog2-aws-study-group.png"
+    alt="AWS Storage Blog article published in the AWS Study Group community"
+    style="width: 70%; max-width: 100%; height: auto; display: block; margin: 0 auto;"
+    loading="lazy"
+  >
+
+  <p>
+    <em>Figure 3.1. The AWS Storage blog article shared with the AWS Study Group community.</em>
+  </p>
+</div>
+
+<p>
+  <strong>Article link:</strong>
+  <a href="https://www.facebook.com/groups/awsstudygroupfcj/permalink/2368193963945562/?rdid=kQZm0cJYh2rNRpFW#" target="_blank" rel="noopener noreferrer">
+    View the AWS Storage blog article on AWS Study Group
+  </a>
+</p>
+
 ## [Blog 2 - AWS Glue Job Bookmarks | When New Data Arrives, Do We Really Need to Reprocess the Entire Data Lake?]({{< relref "/3-blogsposted/3.2-blog2" >}})
 
 <p>
@@ -18,7 +38,7 @@ This post looks at ways to manage Amazon S3 storage costs as data grows. It comp
   <strong>Incremental ETL Pipelines</strong>.
   Instead of reading and reprocessing the entire dataset on every run,
   the system can identify and process new or modified data,
-  helping reduce the processing workload and optimize computing resources.
+  helping reduc the processing workload and optimize computing resources.
 </p>
 
 <p>
@@ -47,7 +67,7 @@ This post looks at ways to manage Amazon S3 storage costs as data grows. It comp
   >
 
   <p>
-    <em>Figure. The AWS Glue Job Bookmarks article shared with the AWS Study Group community.</em>
+    <em>Figure 3.2. The AWS Glue Job Bookmarks article shared with the AWS Study Group community.</em>
   </p>
 </div>
 
@@ -61,3 +81,27 @@ This post looks at ways to manage Amazon S3 storage costs as data grows. It comp
 ## [Blog 3 - AWS Glue Data Quality | The Data Is on S3, but Is It Clean Enough to Use?]({{< relref "/3-blogsposted/3.3-blog3" >}})
 
 <p>This blog introduces AWS Glue Data Quality for checking data quality using DQDL rules, combined with AWS Step Functions, Amazon EventBridge, AWS Lambda, and Amazon SNS for automated orchestration and alerts. It also analyzes how to build a Quality Gate and the limitations of validation rules in ensuring that data is reliable enough before it is used for analysis.</p>
+
+</p>
+
+<div style="text-align: center; margin: 24px 0;">
+  <img
+    src="/aws-fcaj-report/images/3-Blogs/blog3-aws-study-group.png"
+    alt="AWS Glue Data Quality article published in the AWS Study Group community"
+    style="width: 70%; max-width: 100%; height: auto; display: block; margin: 0 auto;"
+    loading="lazy"
+  >
+
+  <p>
+    <em>Figure 3.3. The AWS Glue Data Quality article shared with the AWS Study Group community.</em>
+  </p>
+</div>
+
+<p>
+  <strong>Article link:</strong>
+  <a href="https://www.facebook.com/groups/awsstudygroupFCAJ/posts/2365986600832965?notif_id=1796882908691286&amp;notif_t=group_post_approved&amp;ref=notif"" target="_blank" rel="noopener noreferrer">
+    View the AWS Glue Data Quality article on AWS Study Group
+  </a>
+</p>
+
+
